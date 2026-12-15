@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark mode follows the data-theme attribute set by the head script. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #e2e5ea;
+  --border-strong: #cfd4dc;
+  --fg: #15171c;
+  --muted: #555c69;
+  --subtle: #7a818e;
+  --brand: #4338ca;
+  --brand-hover: #3730a3;
+  --brand-fg: #ffffff;
+  --brand-soft: #eef0ff;
+  --brand-ink: #3730a3;
+  --grid: #eceef2;
+  --ring: #6366f1;
+
+  /* Categorical data slots (validated order). */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+
+  /* Status: mark colors + legible text inks on soft fills. */
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e6f6e9;
+  --warning: #fbb315;
+  --warning-ink: #8a5300;
+  --warning-soft: #fff4d9;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --critical-ink: #b42318;
+  --critical-soft: #fdeceb;
+  --info-ink: #1b64be;
+  --info-soft: #e7f1fd;
+  --neutral-soft: #eef0f3;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1013;
+  --surface: #17191d;
+  --surface-2: #1f2227;
+  --border: #2a2e35;
+  --border-strong: #3a3f48;
+  --fg: #eceef1;
+  --muted: #a3a9b4;
+  --subtle: #7f8691;
+  --brand: #818cf8;
+  --brand-hover: #a5b4fc;
+  --brand-fg: #0f1013;
+  --brand-soft: #23264a;
+  --brand-ink: #c7cdfd;
+  --grid: #262a30;
+  --ring: #a5b4fc;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+
+  --good-ink: #5fd473;
+  --good-soft: #13301a;
+  --warning-ink: #fcc94f;
+  --warning-soft: #3a2c0a;
+  --critical-ink: #f58a8a;
+  --critical-soft: #3d1717;
+  --info-ink: #84b9f3;
+  --info-soft: #14284a;
+  --neutral-soft: #262a30;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-grid: var(--grid);
+  --color-ring: var(--ring);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-soft: var(--critical-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(10 12 16 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
